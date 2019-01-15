@@ -1,0 +1,1 @@
+Base module including map, "lock position button", compass and zoom controls. Every feature is customizable by end developer (can be turned on/off or styled).
