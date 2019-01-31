@@ -1,6 +1,6 @@
 Base module including map, "lock position button", compass and zoom controls. Every feature is customizable by end developer (can be turned on/off or styled).
 
-![Browse Map - Default](https://github.com/Sygic/sygic-maps-kit-android/blob/develop/screencasts/BM_0_def.gif)
+![Browse Map - Default](assets/screencasts/BM_0_def.gif)
 
 ***
 
