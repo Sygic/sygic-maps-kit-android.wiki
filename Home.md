@@ -3,23 +3,23 @@ Welcome to the [SygicMapsKit Android][1] wiki!
 This project is a powerful open-source library based on [Sygic Maps SDK][2] which can be used to display rich map content and interact with it. Each component is divided into a **independent module** and the basic unit for each module is [UiKit][3] component with can be used independently.
 
 ```
-                    Modules                     UiKit View Models                 UiKit Views
+              Modules                 UiKit View Models            UiKit Views
 
-+----------+       +-----------------+         +------------------+              +-------------+
-|   APP    +---+-->+ BrowseMapModule +----+--->+ CompassViewModel +---------+----> CompassView +--------------+
-+----------+   |   +-----------------+    |    +------------------+         |    +-------------+              |
-               |                          |                                 |                                 |
-               |   +-----------------+    |    +-------------+              |    +-------------+              |
-               +-->+      ...        +---->    |     ...     +-------------->    |     ...     +-------------->
-               |   +-----------------+    |    +-------------+              |    +-------------+              |
-               |                          |                                 |                                 |
-               |   +------------------+   |    +-----------------------+    |    +--------------+             |
-               +-->+ NavigationModule +--->    | ZoomControlsViewModel +---->    | ZoomControls +------------->
-                   +------------------+   |    +-----------------------+    |    +--------------+             |
-                                          |                                 |                                 |
-                   +--------------+       |    +--------+                   |    +--------+                   |
-                   | CommonModule +<------+    | Common +<------------------+    | Common +<------------------+
-                   +--------------+            +--------+                        +--------+
++-----+     +-----------------+     +------------------+         +-------------+
+| APP +--+->+ BrowseMapModule +--+->+ CompassViewModel +------+->+ CompassView +--+
++-----+  |  +-----------------+  |  +------------------+      |  +-------------+  |
+         |                       |                            |                   |
+         |  +-----------------+  |  +-------------+           |  +-------------+  |
+         +->+      ...        +-->  |     ...     +----------->  |     ...     +-->
+         |  +-----------------+  |  +-------------+           |  +-------------+  |
+         |                       |                            |                   |
+         |  +------------------+ |  +-----------------------+ |  +--------------+ |
+         +->+ NavigationModule +->  | ZoomControlsViewModel +->  | ZoomControls +->
+            +------------------+ |  +-----------------------+ |  +--------------+ |
+                                 |                            |                   |
+            +--------------+     |  +--------+                |  +--------+       |
+            | CommonModule +<----+  | Common +<---------------+  | Common +<------+
+            +--------------+        +--------+                   +--------+
 
 ```
 
