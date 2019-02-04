@@ -34,5 +34,5 @@ A **CompassView** is a simple view using virtual needle to point to the geograph
 Global theme attributes:
 
 ```xml
-<item name="colorAccent">#0080ff</item> <!-- Used for Compass nicks -->
+<item name="colorAccent">#0080ff</item> <!-- Used as tint attribute, if not defined -->
 ```
