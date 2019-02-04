@@ -14,8 +14,7 @@ A **CompassView** is a simple view using virtual needle to point to the geograph
     android:onClick="@{() -> compassViewModel.onClick()}"
     android:rotation="@{safeUnbox(compassViewModel.rotation)}"
     app:hideCompassIfNorthUpAllowed="false"
-    tools:rotation="45"
-    tools:visibility="visible" />
+    tools:rotation="45" />
 ```
 
 ## Style
