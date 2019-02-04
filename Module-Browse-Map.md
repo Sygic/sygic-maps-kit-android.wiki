@@ -1,24 +1,88 @@
-**Base module** including Map, [PositionLockFab][2], [Compass][2], [ZoomControls][2] and [PoiDetail][2]. Every feature is **customizable** by end developer (can be turned **on/off** or **styled**).
+**Base module** including Map, [Compass][2], [PositionLockFab][3], [ZoomControls][4] and [PoiDetail][5]. Every feature is **customizable** by end developer (can be turned **on/off** or **styled**).
 
 Before you start, please use [README][1] to learn how to integrate this module into your project.
 
 ## Browse Map - Default
 
-<img align="left" src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_0_def.gif">
-<p>This is the most basic example.<br>
-It shows Browse Map module with zero line of configuration.<br>
-<a href="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/app/samples/sample-browsemap-def/src/main/res/layout/activity_browsemap_default.xml">SHOW ME THE CODE</a></p>
+The most basic example. It shows the Browse Map module with zero line of configuration.
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_0_def.gif" alt="Preview"></p>
 
-<br clear="all">
+### Code
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <fragment
+        android:id="@+id/browseMapFragment"
+        class="com.sygic.modules.browsemap.BrowseMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
+```
+
+or runtime:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    ...
+
+    val browseMapFragment = BrowseMapFragment()
+    browseMapFragment.compassEnabled = false
+    browseMapFragment.mapSelectionMode = MapSelectionMode.MARKERS_ONLY
+    supportFragmentManager.beginTransaction().replace(R.id.container, browseMapFragment).commit()
+}
+```
+
+### Sample
+* [SOURCE CODE][6]
+
+***
 
 ## Browse Map - Full
 
-<img align="left" src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_1_full.gif">
-Description goes here
+It shows the Browse Map module with all available configuration attributes.
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_1_full.gif" alt="Preview"></p>
 
-<br clear="all">
+### Code
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <fragment
+        android:id="@+id/browseMapFragment"
+        class="com.sygic.modules.browsemap.BrowseMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:sygic_gl_surfaceType="SURFACE_VIEW"
+        app:sygic_compass_enabled="true"
+        app:sygic_compass_hideIfNorthUp="false"
+        app:sygic_map_centerX="0.5"
+        app:sygic_map_centerY="0.5"
+        app:sygic_map_latitude="48.145764"
+        app:sygic_map_longitude="17.126015"
+        app:sygic_map_movementMode="FollowGpsPosition"
+        app:sygic_map_rotation="90"
+        app:sygic_map_rotationMode="Free"
+        app:sygic_map_selectionMode="full"
+        app:sygic_map_tilt="44"
+        app:sygic_map_zoom="16"
+        app:sygic_positionOnMap_enabled="true"
+        app:sygic_positionLockFab_enabled="true"
+        app:sygic_zoomControls_enabled="true" />
+
+</FrameLayout>
+```
+
+### Sample
+* [SOURCE CODE][7]
+
+***
 
 ## Browse Map - Modes
 
@@ -52,4 +116,9 @@ Description goes here
 <br clear="all">
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/develop/README.md
-[2]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/uikit
+[2]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass
+[3]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab
+[4]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls
+[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail
+[6]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-def
+[7]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-full
