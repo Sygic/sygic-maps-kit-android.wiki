@@ -171,6 +171,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ToDo
 
+### Sample
+* [SOURCE CODE][10]
+
 *** 
 
 ## Browse Map - Click listener
@@ -199,10 +202,42 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ## Browse Map - Themes
 
-<img align="left" src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_6_themes.gif">
-Description goes here
+In this example you can see a different theme applied to all UI elements with few lines of code. For each individual component customization, please look to the UiKit [documentation][13].
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_6_themes.gif" alt="Preview"></p>
 
-<br clear="all">
+### Code
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.sygic.samples">
+
+    <application>
+        <activity
+            android:name=".BrowseMapDefaultActivity"
+            android:label="@string/browse_map_default"
+            android:theme="@style/Theme.Sygic.Colored"/>
+    </application>
+
+</manifest>
+```
+
+and
+
+```xml
+<style name="Theme.Sygic.Colored" parent="Theme.AppCompat.DayNight">
+    <item name="colorPrimary">@color/orange</item>
+    <item name="colorPrimaryDark">@color/cinnabar</item>
+    <item name="colorAccent">@color/fruit_salad</item>
+
+    <item name="android:colorBackground">@color/mine_shaft</item>
+    <item name="android:textColorPrimary">@color/mystic</item>
+    <item name="android:textColorSecondary">@color/botticelli</item>
+
+    <item name="sygicMapSkin">"night"</item>
+</style>
+```
+
+### Sample
+* [SOURCE CODE][12]
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/develop/README.md
 [2]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass
@@ -216,3 +251,4 @@ Description goes here
 [10]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-details-window
 [11]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-click-listener
 [12]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-themes
+[13]: https://github.com/Sygic/sygic-maps-kit-android/wiki#uikit-components
