@@ -80,14 +80,10 @@ It shows the Browse Map module with all available configuration attributes.
 ```
 
 * All available Enum attributes
-
-    > **sygic_gl_surfaceType** -> SURFACE_VIEW/TEXTURE_VIEW
-
-    > **sygic_map_rotationMode** -> free/northUp/attitude/vehicle
-
-    > **sygic_map_movementMode** -> free/followGpsPosition/followGpsPositionWithAutoZoom
-
-    > **sygic_map_selectionMode** -> none/markersOnly/full
+  * **sygic_gl_surfaceType** -> SURFACE_VIEW / TEXTURE_VIEW
+  * **sygic_map_rotationMode** -> free / northUp / attitude / vehicle
+  * **sygic_map_movementMode** -> free / followGpsPosition / followGpsPositionWithAutoZoom
+  * **sygic_map_selectionMode** -> none / markersOnly / full
 
 ### Sample
 * [SOURCE CODE][7]
@@ -96,11 +92,35 @@ It shows the Browse Map module with all available configuration attributes.
 
 ## Browse Map - Modes
 
-<img align="left" src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_3_modes.gif">
-Description goes here
+This sample interactively demonstrate all available map selection modes.
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_3_modes.gif" alt="Preview"></p>
 
-<br clear="all">
+### Code
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
+    <fragment
+        android:id="@+id/browseMapFragment"
+        class="com.sygic.modules.browsemap.BrowseMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:sygic_map_selectionMode="full" />
+
+</FrameLayout>
+```
+
+* Selection Modes:
+  * **none**
+  * **markersOnly**
+  * **full**
+
+### Sample
+* [SOURCE CODE][8]
+
+***
 
 ## Browse Map - Markers
 
@@ -134,3 +154,4 @@ Description goes here
 [5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail
 [6]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-def
 [7]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-full
+[8]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-modes
