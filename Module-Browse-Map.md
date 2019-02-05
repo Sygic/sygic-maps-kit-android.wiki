@@ -167,16 +167,35 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ***
 
-## Browse Map - DetailsView
+## Browse Map - Details View
 
-todo 
+ToDo
+
+*** 
 
 ## Browse Map - Click listener
 
-<img align="left" src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_5_click_listener.gif">
-Description goes here
+This sample allows you to set the custom **OnMapClickListener** event. You will receive all data from map click event based on actual **MapSelectionMode**. The default **PoiDetailBottomDialogFragment** will not be displayed.
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_5_click_listener.gif" alt="Preview"></p>
 
-<br clear="all">
+### Code
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    ...
+
+    val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
+    browseMapFragment.setOnMapClickListener {
+        Toast.makeText(this, it.toString(), Toast.LENGTH_LONG).show()
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][11]
+
+***
 
 ## Browse Map - Themes
 
@@ -194,3 +213,6 @@ Description goes here
 [7]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-full
 [8]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-modes
 [9]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-markers
+[10]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-details-window
+[11]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-click-listener
+[12]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/app/samples/sample-browsemap-themes
