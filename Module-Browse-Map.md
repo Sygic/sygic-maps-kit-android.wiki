@@ -66,9 +66,9 @@ It shows the Browse Map module with all available configuration attributes.
         app:sygic_map_centerY="0.5"
         app:sygic_map_latitude="48.145764"
         app:sygic_map_longitude="17.126015"
-        app:sygic_map_movementMode="FollowGpsPosition"
+        app:sygic_map_movementMode="followGpsPosition"
         app:sygic_map_rotation="90"
-        app:sygic_map_rotationMode="Free"
+        app:sygic_map_rotationMode="free"
         app:sygic_map_selectionMode="full"
         app:sygic_map_tilt="44"
         app:sygic_map_zoom="16"
@@ -78,6 +78,16 @@ It shows the Browse Map module with all available configuration attributes.
 
 </FrameLayout>
 ```
+
+* All available Enum attributes
+
+    > **sygic_gl_surfaceType** -> SURFACE_VIEW/TEXTURE_VIEW
+
+    > **sygic_map_rotationMode** -> free/northUp/attitude/vehicle
+
+    > **sygic_map_movementMode** -> free/followGpsPosition/followGpsPositionWithAutoZoom
+
+    > **sygic_map_selectionMode** -> none/markersOnly/full
 
 ### Sample
 * [SOURCE CODE][7]
@@ -99,6 +109,9 @@ Description goes here
 
 <br clear="all">
 
+## Browse Map - DetailsView
+
+todo 
 
 ## Browse Map - Click listener
 
@@ -106,7 +119,6 @@ Description goes here
 Description goes here
 
 <br clear="all">
-
 
 ## Browse Map - Themes
 
