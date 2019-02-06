@@ -169,7 +169,89 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ## Browse Map - Details View
 
-ToDo
+This sample allows you to set the custom **DetailsViewFactory** as replacement for the default **PoiDetailBottomDialogFragment**. After the click on some point, the details will be shown in your custom layout, defined by this factory (**note:** if you set your own **onMapClickListener** and handle click by yourself, this factory won't be used).
+<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_7_details_view.gif" alt="Preview"></p>
+
+### Code
+
+custom layout:
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/colorBackground"
+    android:orientation="horizontal"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:contentDescription="@string/place_info_description"
+        android:src="@drawable/ic_beenhere"/>
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="4dp"
+        tools:text="Globe" />
+
+</LinearLayout>
+```
+
+custom factory:
+```kotlin
+class CustomDetailsViewFactory() : DetailsViewFactory() {
+
+    override fun getDetailsView(inflater: LayoutInflater, container: ViewGroup, poiData: PoiData): View {
+        val root = inflater.inflate(R.layout.layout_info_window, container, false)
+
+        //fill layout with data from marker's PoiData
+        poiData.getAddressComponent().formattedTitle.let {
+            if (it.isEmpty()) {
+                root.findViewById<TextView>(R.id.title).visibility = View.GONE
+            } else {
+                root.findViewById<TextView>(R.id.title).text = it
+            }
+        }
+        return root
+    }
+
+    override fun getYOffset() = 10f
+
+    private constructor(parcel: Parcel) : this()
+
+    override fun writeToParcel(parcel: Parcel, flags: Int) {}
+
+    override fun describeContents() = 0
+
+    companion object CREATOR : Parcelable.Creator<CustomDetailsViewFactory> {
+        override fun createFromParcel(parcel: Parcel): CustomDetailsViewFactory {
+            return CustomDetailsViewFactory(parcel)
+        }
+
+        override fun newArray(size: Int): Array<CustomDetailsViewFactory?> {
+            return arrayOfNulls(size)
+        }
+    }
+}
+```
+
+usage:
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    ...
+
+    val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
+    browseMapFragment.setDetailsViewFactory(CustomDetailsViewFactory())
+}
+```
 
 ### Sample
 * [SOURCE CODE][10]
@@ -178,7 +260,7 @@ ToDo
 
 ## Browse Map - Click listener
 
-This sample allows you to set the custom **OnMapClickListener** event. You will receive all data from map click event based on actual **MapSelectionMode**. The default **PoiDetailBottomDialogFragment** will not be displayed.
+This sample allows you to set the custom **OnMapClickListener**. You will receive all data from map click event based on actual **MapSelectionMode**. If you return **true** (handled), the default **PoiDetailBottomDialogFragment** or **DetailsViewFactory** will not be shown.
 <p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_5_click_listener.gif" alt="Preview"></p>
 
 ### Code
