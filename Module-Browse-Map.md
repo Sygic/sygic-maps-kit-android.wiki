@@ -136,12 +136,13 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
     val markerFromBuilder = MapMarker.Builder()
         .coordinates(48.130550, 17.173795)
-        .title("Marker created by Builder")
+        .title("Marker created by Builder (default icon)")
         .build()
 
     val markerFromBuilderWithCustomIcon = MapMarker.Builder()
         .coordinates(48.127531, 17.076463)
         .title("Marker created by Builder (custom icon)")
+        .description("And with stunning description :-D")
         .iconDrawable(R.drawable.ic_android)
         .build()
 
@@ -207,17 +208,34 @@ custom factory:
 ```kotlin
 class CustomDetailsViewFactory() : DetailsViewFactory() {
 
-    override fun getDetailsView(inflater: LayoutInflater, container: ViewGroup, poiData: PoiData): View {
+    override fun getDetailsView(inflater: LayoutInflater, container: ViewGroup, data: Payload): View {
         val root = inflater.inflate(R.layout.layout_info_window, container, false)
 
-        //fill layout with data from marker's PoiData
-        poiData.getAddressComponent().formattedTitle.let {
-            if (it.isEmpty()) {
-                root.findViewById<TextView>(R.id.title).visibility = View.GONE
-            } else {
-                root.findViewById<TextView>(R.id.title).text = it
+        //fill layout with data from marker's Data
+        when (data) {
+            is PoiDataPayload -> {
+                val addressComponent = data.addressComponent
+                addressComponent.formattedTitle.let {
+                    if (it.isEmpty()) {
+                        root.findViewById<TextView>(R.id.title).visibility = View.GONE
+                    } else {
+                        root.findViewById<TextView>(R.id.title).text = it
+                    }
+                }
+                addressComponent.formattedSubtitle.let {
+                    if (it.isEmpty()) {
+                        root.findViewById<TextView>(R.id.snippet).visibility = View.GONE
+                    } else {
+                        root.findViewById<TextView>(R.id.snippet).text = it
+                    }
+                }
+            }
+            else -> {
+                root.findViewById<TextView>(R.id.title).text = data.title
+                root.findViewById<TextView>(R.id.snippet).text = data.description
             }
         }
+
         return root
     }
 
@@ -270,9 +288,28 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
     ...
 
+    val markerFromBuilder = MapMarker.Builder()
+        .payload(
+            CustomPayload(
+                GeoCoordinates(48.146514, 17.124175),
+                "Custom Payload title",
+                "Custom Payload description",
+                "Custom Payload data member"
+            )
+        )
+        .build()
+
     val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
-    browseMapFragment.setOnMapClickListener {
-        Toast.makeText(this, it.toString(), Toast.LENGTH_LONG).show()
+    browseMapFragment.addMapMarker(markerFromBuilder)
+    browseMapFragment.setOnMapClickListener { data ->
+        when (data) {
+            is CustomPayload -> {
+                // Note: This is my custom payload
+                Toast.makeText(this, "CustomPayload\n${data.customString}", Toast.LENGTH_LONG).show()
+            }
+            else -> Toast.makeText(this, data.toString(), Toast.LENGTH_LONG).show()
+        }
+        true
     }
 }
 ```
