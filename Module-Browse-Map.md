@@ -289,18 +289,25 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
     val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
     browseMapFragment.addMapMarker(markerFromBuilder)
-    browseMapFragment.setOnMapClickListener { data ->
-        data.payload.let { payload ->
-            when (payload) {
-                is CustomDataPayload -> {
-                    // Note: This is my custom payload
-                    Toast.makeText(this, payload.customString, Toast.LENGTH_LONG).show()
-                }
-                else -> Toast.makeText(this, payload.toString(), Toast.LENGTH_LONG).show()
-            }
+        browseMapFragment.setOnMapClickListener(object : OnMapClickListener {
+        override fun onMapClick() {
+            // Remove MapMarker from the map and/or start the progress bar here
         }
-        true
-    }
+
+        override fun onMapDataReceived(data: ViewObjectData): Boolean {
+            // Add MapMarker to the map and/or stop the progress bar here
+            data.payload.let { payload ->
+                when (payload) {
+                    is CustomDataPayload -> {
+                        // Note: This is my custom payload
+                        Toast.makeText(this@BrowseMapClickListenerActivity, payload.customString, Toast.LENGTH_LONG).show()
+                    }
+                    else -> Toast.makeText(this@BrowseMapClickListenerActivity, payload.toString(), Toast.LENGTH_LONG).show()
+                }
+            }
+            return true
+        }
+    })
 }
 ```
 
