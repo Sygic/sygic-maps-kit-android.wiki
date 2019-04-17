@@ -274,7 +274,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
     val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
     browseMapFragment.addMapMarker(markerFromBuilder)
-        browseMapFragment.setOnMapClickListener(object : OnMapClickListener {
+    browseMapFragment.setOnMapClickListener(object : OnMapClickListener {
         override fun onMapClick() {
             // Remove MapMarker from the map and/or start the progress bar here
         }
