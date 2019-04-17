@@ -205,6 +205,7 @@ custom layout:
 
 custom factory:
 ```kotlin
+@Parcelize
 class CustomDetailsViewFactory() : DetailsViewFactory() {
 
     override fun getDetailsView(inflater: LayoutInflater, container: ViewGroup, data: ViewObjectData): View {
@@ -234,22 +235,6 @@ class CustomDetailsViewFactory() : DetailsViewFactory() {
     }
 
     override fun getYOffset() = 10f
-
-    private constructor(parcel: Parcel) : this()
-
-    override fun writeToParcel(parcel: Parcel, flags: Int) {}
-
-    override fun describeContents() = 0
-
-    companion object CREATOR : Parcelable.Creator<CustomDetailsViewFactory> {
-        override fun createFromParcel(parcel: Parcel): CustomDetailsViewFactory {
-            return CustomDetailsViewFactory(parcel)
-        }
-
-        override fun newArray(size: Int): Array<CustomDetailsViewFactory?> {
-            return arrayOfNulls(size)
-        }
-    }
 }
 ```
 
