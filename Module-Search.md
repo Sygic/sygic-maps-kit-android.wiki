@@ -2,7 +2,7 @@ Before you start, please use [README][1] to learn how to integrate this module i
 
 ## Search - Default
 
-The most basic example. It shows the Search module with zero line of configuration.
+The most basic example. It shows the Search module with zero lines of configuration.
 
 ***
 
