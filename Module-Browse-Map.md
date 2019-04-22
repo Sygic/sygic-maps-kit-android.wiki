@@ -4,7 +4,7 @@ Before you start, please use [README][1] to learn how to integrate this module i
 
 ## Browse Map - Default
 
-The most basic example. It shows the Browse Map module with zero line of configuration.
+The most basic example. It shows the Browse Map module with zero lines of configuration.
 <p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_0_def.gif" alt="Preview"></p>
 
 ### Code
