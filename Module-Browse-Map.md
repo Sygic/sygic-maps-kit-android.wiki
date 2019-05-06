@@ -257,7 +257,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ## Browse Map - Click listener
 
-This sample allows you to set the custom **OnMapClickListener**. You will receive all data from map click event based on actual **MapSelectionMode**. If you return **true** (handled), the default **PoiDetailBottomDialogFragment** or **DetailsViewFactory** will not be shown.
+This sample allows you to set the custom **OnMapClickListener**. You will receive all data from map click event based on actual **MapSelectionMode**. For more complex usage, the other **OnMapClickListener** methods can be overridden. See  **OnMapClickListener** interface documentation for more information.
 <p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/develop/assets/screencasts/BM_5_click_listener.gif" alt="Preview"></p>
 
 ### Code
@@ -275,12 +275,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
     val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
     browseMapFragment.addMapMarker(markerFromBuilder)
     browseMapFragment.setOnMapClickListener(object : OnMapClickListener {
-        override fun onMapClick() {
-            // Remove MapMarker from the map and/or start the progress bar here
-        }
-
-        override fun onMapDataReceived(data: ViewObjectData): Boolean {
-            // Add MapMarker to the map and/or stop the progress bar here
+        override fun onMapDataReceived(data: ViewObjectData) {
             data.payload.let { payload ->
                 when (payload) {
                     is CustomDataPayload -> {
@@ -290,7 +285,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
                     else -> Toast.makeText(this@BrowseMapClickListenerActivity, payload.toString(), Toast.LENGTH_LONG).show()
                 }
             }
-            return true
         }
     })
 }
