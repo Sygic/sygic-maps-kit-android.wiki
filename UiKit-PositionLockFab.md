@@ -2,7 +2,7 @@
 
 A **PositionLockFab** can be used for a visual representation of the camera movement and rotation mode. The view can be simply controlled with the **setState** method. The default state is **LockState.UNLOCKED**.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/develop/assets/images/uikit/position_lock_fab.png" alt="PositionLockFab"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/position_lock_fab.png" alt="PositionLockFab"></p>
 
 ## Usage
 
