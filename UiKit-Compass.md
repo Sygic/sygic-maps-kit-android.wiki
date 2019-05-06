@@ -2,7 +2,7 @@
 
 A **CompassView** is a simple view using virtual needle to point to the geographic north relatively to the map rotation. The view can be simply controlled with the standard **setRotation** method.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/develop/assets/images/uikit/compass.png" alt="Compass"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/compass.png" alt="Compass"></p>
 
 ## Usage
 
