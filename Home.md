@@ -35,4 +35,4 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android
 [2]: https://www.sygic.com/enterprise/maps-navigation-sdk-api-developers
-[3]: https://github.com/Sygic/sygic-maps-kit-android/tree/develop/uikit
+[3]: https://github.com/Sygic/sygic-maps-kit-android/tree/master/uikit
