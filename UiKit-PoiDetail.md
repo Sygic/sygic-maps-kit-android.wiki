@@ -2,7 +2,7 @@
 
 A **PoiDetailBottomDialogFragment** is a custom version of the **DialogFragment** that shows a bottom sheet using custom **BottomSheetDialog** instead of a floating dialog. It can be used for a visual representation of the **PoiData** object. You can register an **DialogFragmentListener** using **setListener** method. Then you will be notified when dialog is dismissed.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/develop/assets/images/uikit/poi_detail.png" alt="PoiDetail"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/poi_detail.png" alt="PoiDetail"></p>
 
 ## Usage
 
