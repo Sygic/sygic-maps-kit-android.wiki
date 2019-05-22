@@ -10,5 +10,11 @@ The most basic example. It shows the Search module with zero lines of configurat
 
 It shows the Search module integrated into the Browse Map module.
 
+***
+
+## Search - From Browse Map with Pins
+
+It shows the Search module integrated into the Browse Map module with pins added after a search result is confirmed.
+
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
