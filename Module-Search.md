@@ -16,5 +16,10 @@ It shows the Search module integrated into the Browse Map module.
 
 It shows the Search module integrated into the Browse Map module with pins added after a search result is confirmed.
 
+***
+
+## Search - Pre-filled input
+
+The same as the default example, but with a pre-filled search input field.
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
