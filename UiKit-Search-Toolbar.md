@@ -1,6 +1,6 @@
 ## Description
 
-A **SearchToolbar** ...
+A **SearchToolbar** can be used as an input component to the search screen. It contains **EditText** input field, state switcher (**MAGNIFIER** or **PROGRESSBAR**) and clear **Button**.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/search_toolbar.png" alt="SearchToolbar"></p>
 
