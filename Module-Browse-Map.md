@@ -337,9 +337,9 @@ and
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
 [2]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass
-[3]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab
-[4]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls
-[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail
+[3]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Position-Lock-Fab
+[4]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Zoom-Controls
+[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Poi-Detail
 [6]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapDefaultActivity.kt
 [7]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapFullActivity.kt
 [8]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapModesActivity.kt
