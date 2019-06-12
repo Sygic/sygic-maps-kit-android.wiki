@@ -1,6 +1,9 @@
 ## Description
 
-A **SearchResultList** ...
+A **SearchResultList** can be used as an visual presentation component for the search result items. It contains **EmptyRecyclerView** and pre-customized **AdvanceInfoView** component.
+
+The **SearchResultList** item layout can be completely changed with the custom **searchResultListStyle** (the **_itemLayoutId_** attribute). Note, the custom item layout provided by **itemLayoutId** need to have
+the _searchItemIcon_ (**ImageView**), _searchItemIconRing_ (**ImageView**), _searchItemTitle_ (**TextView**) and _searchItemSubtitle_ (**TextView**) identifiers. Or you can extend the **SearchResultListAdapter** and provide your custom **ResultListAdapter** with your custom ViewHolder logic (see **setAdapter** method and **SearchResultListAdapter** implementation).
 
 <p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/search_result_list.png" alt="SearchResultList"></p>
 
