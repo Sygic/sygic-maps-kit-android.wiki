@@ -8,4 +8,10 @@ The most basic example. It shows the Navigation module with **zero lines** of co
 
 ***
 
+## Navigation - Preview enabled
+
+...
+
+***
+
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
