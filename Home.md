@@ -25,12 +25,16 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 ### Modules
 
 - [BrowseMap](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Browse-Map)
+- [Search](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Search)
+- [Navigation](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Navigation)
 
 ### UiKit components
 
 - [Compass](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass)
 - [PoiDetail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail)
 - [PositionLockFab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab)
+- [Search Result List](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Result-List)
+- [Search Toolbar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Toolbar)
 - [ZoomControls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls)
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android
