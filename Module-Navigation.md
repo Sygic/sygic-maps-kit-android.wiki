@@ -16,6 +16,12 @@ The most basic example. It shows the Navigation module with **zero lines** of co
 
 ***
 
+## Navigation - Simplified signpost
+
+...
+
+***
+
 ## Navigation - Infobar custom click listener
 
 ...
