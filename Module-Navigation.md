@@ -16,5 +16,11 @@ The most basic example. It shows the Navigation module with **zero lines** of co
 
 ***
 
+## Navigation - Infobar custom click listener
+
+...
+
+***
+
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
 [2]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/uikit/views/src/main/res/values/styles.xml#L28
