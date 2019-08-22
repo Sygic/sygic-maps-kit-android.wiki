@@ -4,7 +4,7 @@ A **RoutePreviewControls** can be used to control the route preview process. The
 
 **Note: This view uses the custom theme attribute, which needs to be defined. See: "Global theme attributes" section below.**
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/route_preview_controls.png" alt="Compass"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/route_preview_controls.png" alt="RoutePreviewControls"></p>
 
 ## Usage
 
