@@ -5,7 +5,7 @@ Before you start, please use [README][1] to learn how to integrate this module i
 ## Browse Map - Default
 
 The most basic example. It shows the Browse Map module with zero lines of configuration.
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_0_def.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_0_def.gif" alt="Preview"></p>
 
 ### Code
 ```xml
@@ -45,7 +45,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ## Browse Map - Full
 
 It shows the Browse Map module with all available configuration attributes.
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_1_full.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_1_full.gif" alt="Preview"></p>
 
 ### Code
 ```xml
@@ -93,7 +93,7 @@ It shows the Browse Map module with all available configuration attributes.
 ## Browse Map - Modes
 
 This sample interactively demonstrate all available map selection modes. The default mode is markersOnly.
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_3_modes.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_3_modes.gif" alt="Preview"></p>
 
 ### Code
 ```xml
@@ -125,7 +125,7 @@ This sample interactively demonstrate all available map selection modes. The def
 ## Browse Map - Markers
 
 This sample allows you to add own map Marker(s) with multiple available methods.
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_4_markers.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_4_markers.gif" alt="Preview"></p>
 
 ### Code
 ```kotlin
@@ -170,7 +170,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ## Browse Map - Details View
 
 This sample allows you to set the custom **DetailsViewFactory** as replacement for the default **PoiDetailBottomDialogFragment**. After the click on some point, the details will be shown in your custom layout, defined by this factory (**note:** if you set your own **onMapClickListener** and handle click by yourself, this factory won't be used).
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_7_details_view.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_7_details_view.gif" alt="Preview"></p>
 
 ### Code
 
@@ -258,7 +258,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ## Browse Map - Click listener
 
 This sample allows you to set the custom **OnMapClickListener**. You will receive all data from map click event based on actual **MapSelectionMode**. For more complex usage, the other **OnMapClickListener** methods can be overridden. See  **OnMapClickListener** interface documentation for more information.
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_5_click_listener.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_5_click_listener.gif" alt="Preview"></p>
 
 ### Code
 ```kotlin
@@ -299,7 +299,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ## Browse Map - Themes
 
 In this example you can see a different theme applied to all UI elements with few lines of code. For each individual component customization, please look to the UiKit [documentation][13].
-<p align="center"><img src="https://github.com/Sygic/sygic-maps-kit-android/blob/master/assets/screencasts/BM_6_themes.gif" alt="Preview"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_6_themes.gif" alt="Preview"></p>
 
 ### Code
 ```xml
