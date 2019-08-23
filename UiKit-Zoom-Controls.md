@@ -2,7 +2,7 @@
 
 A **ZoomControlsMenu** can be used to control camera zoom level or camera projection. The view state can be simply controlled with the **toggleMenu** or alternatively with **open**/**close** method. The default state is **closed (collapsed)**. You can register an **InteractionListener** using **setInteractionListener** method. Then you will be notified when something interesting happens to the **ZoomControlsMenu** or it internal buttons. For example, you will be notified when the menu state has been changed (**InteractionListener.onMenuOpened**) or when a **ZoomInButton**/**ZoomOutButton**/**MapViewModeButton** has been clicked.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/zoom_controls.png" alt="ZoomControls"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/images/zoom_controls.png" alt="ZoomControls"></p>
 
 ## Usage
 
