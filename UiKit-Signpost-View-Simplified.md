@@ -40,4 +40,4 @@ A **SimplifiedSignpostView** is just the simplified version of the [FullSignpost
 <item name="signpostTintColor">#FFF</item>
 ```
 
-[1]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Full-Signpost-View
+[1]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full
