@@ -2,7 +2,7 @@
 
 A **RoutePreviewControls** can be used to control the route preview process. The RoutePreviewControls view has three predefined control buttons of which one (play/pause) is multi-state. Play/pause, speed and also stop button have common View.OnClickListener callback. Play/pause button state can be controlled with the **setPlayPauseButtonState** method and observed with the **OnPlayPauseStateChangedListener**.
 
-**Note: This view uses the custom theme attribute, which needs to be defined. See: "Global theme attributes" section below.**
+**Note: This view uses the custom theme attribute, which needs to be defined. See: [Global theme attributes](#global-theme-attributes) section below.**
 
 <p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/route_preview_controls.png" alt="RoutePreviewControls"></p>
 
@@ -33,7 +33,7 @@ A **RoutePreviewControls** can be used to control the route preview process. The
 </style>
 ```
 
-Global theme attributes:
+## Global theme attributes:
 
 ```xml
 <!-- Note: this color needs to be defined in your theme or you can inherit from our predefined theme "Theme.Sygic..." instead.-->
