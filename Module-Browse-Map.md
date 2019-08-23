@@ -296,6 +296,75 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ***
 
+## Browse Map - Split
+
+In this example you can see two maps displayed side by side. Every map can display different position, can be controlled and configured separately See [browse map - full documentation][14].
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_8_split.gif" alt="Preview"></p>
+
+### Code
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:divider="@drawable/divider"
+    android:orientation="horizontal"
+    android:showDividers="middle">
+
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.6" />
+
+    <fragment
+        android:id="@+id/browseMapFragmentRight"
+        class="com.sygic.maps.module.browsemap.BrowseMapFragment"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.4"
+        app:sygic_map_latitude="48.140363"
+        app:sygic_map_longitude="17.109469"
+        app:sygic_map_selectionMode="none"
+        app:sygic_map_tilt="0"
+        app:sygic_map_zoom="14" />
+
+</LinearLayout>
+```
+
+and
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    setContentView(R.layout.activity_browsemap_split)
+
+    if (savedInstanceState == null) {
+        browseMapFragment = BrowseMapFragment().apply {
+            cameraDataModel.zoomLevel = 14F
+            cameraDataModel.position = GeoCoordinates(48.264514, 17.248591)
+            positionOnMapEnabled = true
+            mapSelectionMode = MapSelectionMode.FULL
+            addMapMarker(MapMarker.at(48.264514, 17.248591).build())
+        }.also {
+            supportFragmentManager
+                ?.beginTransaction()
+                ?.replace(R.id.fragmentContainer, it, BROWSE_MAP_FRAGMENT_TAG)
+                ?.commit()
+        }
+    } else {
+        browseMapFragment = supportFragmentManager.findFragmentByTag(BROWSE_MAP_FRAGMENT_TAG) as BrowseMapFragment
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][15]
+
+***
+
 ## Browse Map - Themes
 
 In this example you can see a different theme applied to all UI elements with few lines of code. For each individual component customization, please look to the UiKit [documentation][13].
@@ -348,3 +417,5 @@ and
 [11]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapClickListenerActivity.kt
 [12]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapThemesActivity.kt
 [13]: https://github.com/Sygic/sygic-maps-kit-android/wiki#uikit-components
+[14]: https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Browse-Map#browse-map---full
+[15]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapSplitActivity.kt
