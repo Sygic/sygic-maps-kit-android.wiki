@@ -4,7 +4,7 @@ A **FullSignpostView** can be used as an visual presentation component for the n
 
 **Note: This view uses the custom theme attribute, which needs to be defined. See: "Global theme attributes" section below.**
 
-<p align="center"><img src="https://raw.githubusercontent.com/Sygic/sygic-maps-kit-android/master/assets/images/uikit/full_signpost_view.png" alt="FullSignpostView"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/images/full_signpost_view.png" alt="FullSignpostView"></p>
 
 ## Usage
 
