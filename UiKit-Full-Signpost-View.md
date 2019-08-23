@@ -2,7 +2,7 @@
 
 A **FullSignpostView** can be used as an visual presentation component for the navigation Signpost or Direction. It contains `distanceTextView`, `primaryDirectionImageView`, `instructionTextView` , [RoadSignsView], `pictogramImageView`, `secondaryDirectionTextView` and `secondaryDirectionImageView`.
 
-**Note: This view uses the custom theme attribute, which needs to be defined. See: "Global theme attributes" section below.**
+**Note: This view uses the custom theme attribute, which needs to be defined. See: [Global theme attributes](#global-theme-attributes) section below.**
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/images/full_signpost_view.png" alt="FullSignpostView"></p>
 
@@ -35,7 +35,7 @@ A **FullSignpostView** can be used as an visual presentation component for the n
 </style>
 ```
 
-Global theme attributes:
+## Global theme attributes:
 
 ```xml
 <!-- Note: this color needs to be defined in your theme or you can inherit from our predefined theme "Theme.Sygic..." instead.-->
