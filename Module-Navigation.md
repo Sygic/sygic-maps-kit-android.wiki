@@ -2,7 +2,7 @@
 
 Before you start, please use [README][1] to learn how to integrate this module into your project.
 
-**NOTE:** This module uses custom global theme attributes. Please [define them first][2] or use/extend our predefined theme! (**otherwise, the app crashes :(** )
+**NOTE:** This module uses custom global theme attributes. Please [define them first][2] or use/extend our predefined theme! (**otherwise, the app will crash :(** )
 
 ## Navigation - Default
 
