@@ -31,6 +31,7 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 ### UiKit components
 
 - [Compass](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass)
+- [Current Speed View](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Current-Speed-View)
 - [Infobar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Infobar)
 - [Poi Detail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail)
 - [Position Lock Fab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab)
@@ -39,6 +40,7 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 - [Search Toolbar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Toolbar)
 - [Signpost View Full](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full)
 - [Signpost View Simplified](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Simplified)
+- [Speed Limit View](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Speed-Limit-View)
 - [Zoom Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls)
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android

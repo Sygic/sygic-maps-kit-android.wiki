@@ -39,5 +39,5 @@ A **FullSignpostView** can be used as an visual presentation component for the n
 
 ```xml
 <!-- Note: this color needs to be defined in your theme or you can inherit from our predefined theme "Theme.Sygic..." instead.-->
-<item name="signpostTintColor">#FFF</item>
+<item name="navigationTextColorTertiary">#FFF</item>
 ```

@@ -37,7 +37,7 @@ A **SimplifiedSignpostView** is just the simplified version of the [FullSignpost
 
 ```xml
 <!-- Note: this color needs to be defined in your theme or you can inherit from our predefined theme "Theme.Sygic..." instead.-->
-<item name="signpostTintColor">#FFF</item>
+<item name="navigationTextColorTertiary">#FFF</item>
 ```
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full
