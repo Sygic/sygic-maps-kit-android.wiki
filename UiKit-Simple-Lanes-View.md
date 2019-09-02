@@ -4,7 +4,7 @@ A **SimpleLanesView** displays actual lanes on the road in front of the vehicle 
 
 **Note: This view uses the custom theme attribute, which needs to be defined. See: [Global theme attributes](#global-theme-attributes) section below.**
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/images/lanes_view.png" alt="SimpleLanesView"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/images/simple_lanes_view.png" alt="SimpleLanesView"></p>
 
 ## Usage
 
