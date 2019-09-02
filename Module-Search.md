@@ -60,8 +60,6 @@ Activity
 ```kotlin
 class SearchFromBrowseMapActivity : CommonSampleActivity() {
 
-    override val wikiModulePath: String = "Module-Search#search---from-browse-map"
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -145,8 +143,6 @@ Xml
 Activity
 ```kotlin
 class SearchFromBrowseMapWithPinsActivity : CommonSampleActivity() {
-
-    override val wikiModulePath: String = "Module-Search#search---from-browse-map-with-pins"
 
     private lateinit var browseMapFragment: BrowseMapFragment
 
