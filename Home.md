@@ -32,14 +32,14 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 
 - [Compass](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass)
 - [Infobar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Infobar)
-- [PoiDetail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail)
-- [PositionLockFab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab)
-- [RoutePreviewControls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Route-Preview-Controls)
+- [Poi Detail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail)
+- [Position Lock Fab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab)
+- [Route Preview Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Route-Preview-Controls)
 - [Search Result List](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Result-List)
 - [Search Toolbar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Toolbar)
-- [SignpostViewFull](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full)
-- [SignpostViewSimplified](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Simplified)
-- [ZoomControls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls)
+- [Signpost View Full](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full)
+- [Signpost View Simplified](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Simplified)
+- [Zoom Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls)
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android
 [2]: https://www.sygic.com/enterprise/maps-navigation-sdk-api-developers
