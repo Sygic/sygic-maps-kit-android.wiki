@@ -6,7 +6,107 @@ Before you start, please use [README][1] to learn how to integrate this module i
 
 ## Navigation - Default
 
-The most basic example. It shows the Navigation module with **zero lines** of configuration.
+The most basic example. It shows the Navigation module with **zero lines** of configuration. It also contains basic location access and permission logic.
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_0_def.gif" alt="Preview"></p>
+
+### Code
+Xml
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/navigationFragment"
+        class="com.sygic.maps.module.navigation.NavigationFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
+```
+
+Activity
+```kotlin
+class NavigationDefaultActivity : CommonSampleActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_navigation_default)
+
+        if (savedInstanceState == null) {
+            createRoutePlanAndComputeRoute()
+        }
+    }
+
+    private fun createRoutePlanAndComputeRoute() {
+        requestLastValidLocation { lastValidLocation ->
+            val routePlan = RoutePlan().apply {
+                setStart(lastValidLocation)
+                setDestination(GeoCoordinates(41.893056, 12.482778))
+                routingOptions = RoutingOptions().apply {
+                    transportMode = RoutingOptions.TransportMode.Car
+                    routingType = RoutingOptions.RoutingType.Economic
+                }
+            }
+
+            computePrimaryRoute(routePlan) { route ->
+                (supportFragmentManager.findFragmentById(R.id.navigationFragment) as NavigationFragment).routeInfo =
+                    route
+            }
+        }
+    }
+
+    private fun requestLastValidLocation(currentLocationCallback: (GeoCoordinates) -> Unit) {
+        if (isPermissionNotGranted(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            requestPermission(Manifest.permission.ACCESS_FINE_LOCATION, REQUEST_CODE_PERMISSION_ACCESS_FINE_LOCATION)
+            return
+        }
+
+        if (isGpsNotEnabled()) {
+            if (isGooglePlayServicesAvailable()) {
+                createGoogleApiLocationRequest(REQUEST_CODE_GOOGLE_API_CLIENT)
+            } else {
+                showGenericNoGpsDialog(REQUEST_CODE_SETTING_ACTIVITY)
+            }
+            return
+        }
+
+        getLastValidLocation(currentLocationCallback)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        when (requestCode) {
+            REQUEST_CODE_PERMISSION_ACCESS_FINE_LOCATION -> {
+                if ((grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
+                    createRoutePlanAndComputeRoute()
+                } else {
+                    longToast("Sorry, location permission is needed!")
+                    finish()
+                }
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        when (requestCode) {
+            REQUEST_CODE_SETTING_ACTIVITY, REQUEST_CODE_GOOGLE_API_CLIENT -> {
+                if (isGpsEnabled()) {
+                    createRoutePlanAndComputeRoute()
+                } else {
+                    longToast("GPS module is not enabled :(")
+                    finish()
+                }
+            }
+        }
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][5]
 
 ***
 
@@ -72,5 +172,5 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 [2]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/uikit/views/src/main/res/values/styles.xml#L28
 [3]: TODO
 [4]: TODO
-[5]: TODO
+[5]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationDefaultActivity.kt
 [6]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationPreviewEnabledActivity.kt
