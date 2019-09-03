@@ -158,7 +158,7 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 
 ## Navigation - Simplified signpost
 
-The most basic example with **sygic_signpost_type** set to **simplified** and navigation preview mode enabled.
+The navigation example with **sygic_signpost_type** set to **simplified** and navigation preview mode enabled.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_2_simplified_signpost.gif" alt="Preview"></p>
 
 ### Code
@@ -205,7 +205,145 @@ class NavigationSimplifiedSignpostActivity : CommonSampleActivity() {
 
 ## Navigation - Infobar custom click listener
 
-...
+The navigation example with **custom infobar click listener** without braking the default **lock** functionality.
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_3_infobar_custom_click.gif" alt="Preview"></p>
+
+### Code
+Xml
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/navigationFragment"
+        class="com.sygic.maps.module.navigation.NavigationFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:sygic_navigation_previewMode="true" />
+
+</FrameLayout>
+```
+
+Activity
+```kotlin
+class NavigationInfobarCustomClickListenerActivity : CommonSampleActivity() {
+
+    private var fanfareMediaPlayer: MediaPlayer? = null
+
+    private val leftInfobarPlayButton = InfobarButton(
+        R.drawable.ic_play,
+        R.drawable.bg_infobar_button_rounded,
+        R.color.white,
+        R.color.colorAccent
+    )
+
+    private val rightInfobarButton = InfobarButton(
+        R.drawable.ic_close,
+        R.drawable.bg_infobar_button_rounded,
+        R.color.white,
+        R.color.brick_red
+    )
+
+    private val cameraModeChangedListener = object : Camera.ModeChangedListener {
+        override fun onRotationModeChanged(@Camera.RotationMode mode: Int) {}
+        override fun onMovementModeChanged(@Camera.MovementMode mode: Int) {
+            with(supportFragmentManager.findFragmentById(R.id.navigationFragment)) {
+                if (this is NavigationFragment) {
+                    when (mode) {
+                        Camera.MovementMode.Free ->
+                            setOnInfobarButtonsClickListener(navigationUnlockedInfobarClickListener)
+                        Camera.MovementMode.FollowGpsPosition, Camera.MovementMode.FollowGpsPositionWithAutozoom ->
+                            setOnInfobarButtonsClickListener(customOnInfobarButtonsClickListener)
+                    }
+                }
+            }
+        }
+    }
+
+    private val navigationUnlockedInfobarClickListener = object : NavigationUnlockedInfobarClickListener() {
+        override fun onLeftButtonClick() = lockVehicle()
+        override fun onRightButtonClick() = finish()
+    }
+
+    private val customOnInfobarButtonsClickListener = object : OnInfobarButtonsClickListener {
+        override fun getLeftButton() = leftInfobarPlayButton
+        override fun getRightButton() = rightInfobarButton
+        override fun onLeftButtonClick() = playFanfare()
+        override fun onRightButtonClick() = finish()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_navigation_infobar_custom_click_listener)
+
+        fanfareMediaPlayer = MediaPlayer.create(this, R.raw.fanfare)
+
+        if (savedInstanceState == null) {
+            setOnInfobarButtonsClickListener(customOnInfobarButtonsClickListener)
+            computePrimaryRoute(SampleDemonstrationRoutePlan()) {
+                (supportFragmentManager.findFragmentById(R.id.navigationFragment) as NavigationFragment).routeInfo = it
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        ((supportFragmentManager.findFragmentById(R.id.navigationFragment) as NavigationFragment))
+            .cameraDataModel.addModeChangedListener(cameraModeChangedListener)
+    }
+
+    private fun setOnInfobarButtonsClickListener(listener: OnInfobarButtonsClickListener) {
+        with(supportFragmentManager.findFragmentById(R.id.navigationFragment)) {
+            if (this is NavigationFragment) {
+                setOnInfobarButtonsClickListener(listener)
+            }
+        }
+    }
+
+    private fun playFanfare() {
+        fanfareMediaPlayer?.apply {
+            if (isPlaying) {
+                stop()
+                prepare()
+            }
+
+            start()
+        }
+    }
+
+    private fun lockVehicle() {
+        with(supportFragmentManager.findFragmentById(R.id.navigationFragment)) {
+            if (this is NavigationFragment) {
+                cameraDataModel.rotationMode = Camera.RotationMode.Vehicle
+                cameraDataModel.movementMode = Camera.MovementMode.FollowGpsPositionWithAutozoom
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        ((supportFragmentManager.findFragmentById(R.id.navigationFragment) as NavigationFragment))
+            .cameraDataModel.removeModeChangedListener(cameraModeChangedListener)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        fanfareMediaPlayer?.apply {
+            stop()
+            if (isFinishing) release()
+        }
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][14]
 
 ***
 
@@ -222,3 +360,4 @@ class NavigationSimplifiedSignpostActivity : CommonSampleActivity() {
 [11]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationDefaultActivity.kt
 [12]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationPreviewEnabledActivity.kt
 [13]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationSimplifiedSignpostActivity.kt
+[14]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationInfobarCustomClickListenerActivity.kt
