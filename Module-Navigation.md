@@ -158,7 +158,48 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 
 ## Navigation - Simplified signpost
 
-...
+The most basic example with **sygic_signpost_type** set to **simplified** and navigation preview mode enabled.
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_2_simplified_signpost.gif" alt="Preview"></p>
+
+### Code
+Xml
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/navigationFragment"
+        class="com.sygic.maps.module.navigation.NavigationFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:sygic_navigation_previewMode="true"
+        app:sygic_signpost_type="simplified" />
+
+</FrameLayout>
+```
+
+Activity
+```kotlin
+class NavigationSimplifiedSignpostActivity : CommonSampleActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_navigation_simplified_signpost)
+
+        if (savedInstanceState == null) {
+            computePrimaryRoute(SampleDemonstrationRoutePlan()) { route ->
+                (supportFragmentManager.findFragmentById(R.id.navigationFragment) as NavigationFragment).routeInfo = route
+            }
+        }
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][13]
 
 ***
 
@@ -180,3 +221,4 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 [10]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Action-Menu
 [11]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationDefaultActivity.kt
 [12]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationPreviewEnabledActivity.kt
+[13]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationSimplifiedSignpostActivity.kt
