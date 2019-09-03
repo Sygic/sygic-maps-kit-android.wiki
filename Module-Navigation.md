@@ -1,4 +1,4 @@
-**Specialized module** for simple implementation of **Navigation** functionality ... TODO
+**Specialized module** for simple implementation of **Navigation** functionality including **Signpost View** ([Full][3], [Simplified][4]), [Simple Lanes View][5], [Infobar][6], [Route Preview Controls][7], [Current Speed View][8], [Speed Limit View][9] and [Action Menu][10]. Every feature is **customizable** by end developer (can be turned **on/off** or **styled**).
 
 Before you start, please use [README][1] to learn how to integrate this module into your project.
 
@@ -106,7 +106,7 @@ class NavigationDefaultActivity : CommonSampleActivity() {
 ```
 
 ### Sample
-* [SOURCE CODE][5]
+* [SOURCE CODE][11]
 
 ***
 
@@ -152,7 +152,7 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 ```
 
 ### Sample
-* [SOURCE CODE][6]
+* [SOURCE CODE][12]
 
 ***
 
@@ -170,7 +170,13 @@ class NavigationPreviewEnabledActivity : CommonSampleActivity() {
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/README.md
 [2]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/uikit/views/src/main/res/values/styles.xml#L28
-[3]: TODO
-[4]: TODO
-[5]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationDefaultActivity.kt
-[6]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationPreviewEnabledActivity.kt
+[3]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Full
+[4]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Simplified
+[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Simple-Lanes-View
+[6]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Infobar
+[7]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Route-Preview-Controls
+[8]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Current-Speed-View
+[9]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Speed-Limit-View
+[10]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Action-Menu
+[11]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationDefaultActivity.kt
+[12]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/navigation/NavigationPreviewEnabledActivity.kt
