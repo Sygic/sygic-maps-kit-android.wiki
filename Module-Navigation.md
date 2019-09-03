@@ -112,7 +112,7 @@ class NavigationDefaultActivity : CommonSampleActivity() {
 
 ## Navigation - Preview enabled
 
-The most basic example with navigation preview mode enabled.
+The most basic example with navigation preview mode enabled (the route demonstration is automatically started from the specific start position).
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_1_preview.gif" alt="Preview"></p>
 
 ### Code
