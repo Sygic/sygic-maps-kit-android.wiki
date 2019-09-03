@@ -6,7 +6,7 @@ Before you start, please use [README][1] to learn how to integrate this module i
 
 ## Navigation - Default
 
-The most basic example. It shows the Navigation module with **zero lines** of configuration. It also contains basic location access and permission logic.
+The most basic example. It shows the Navigation module with **zero lines** of configuration. It also contains basic location access and permission logic. This sample use your current location as start position, so you can try the real navigation with it.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/NAV_0_def.gif" alt="Preview"></p>
 
 ### Code
