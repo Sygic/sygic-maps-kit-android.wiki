@@ -70,10 +70,12 @@ It shows the Browse Map module with all available configuration attributes.
         app:sygic_map_rotation="90"
         app:sygic_map_rotationMode="free"
         app:sygic_map_selectionMode="full"
+        app:sygic_map_skin="night"
         app:sygic_map_tilt="44"
         app:sygic_map_zoom="16"
         app:sygic_positionOnMap_enabled="true"
         app:sygic_positionLockFab_enabled="true"
+        app:sygic_vehicle_skin="pedestrian"
         app:sygic_zoomControls_enabled="true" />
 
 </FrameLayout>
@@ -365,6 +367,53 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ***
 
+## Browse Map - Vehicle and Map skin
+
+This example show you how to use the `sygic_map_skin` and `sygic_vehicle_skin` fragment attribute. Note: this will be overwritten by the equivalent theme attribute when defined.
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_9_veh_map_skin.gif" alt="Preview"></p>
+
+### Code
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/browseMapFragment"
+        class="com.sygic.maps.module.browsemap.BrowseMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:sygic_map_zoom="2"
+        app:sygic_positionOnMap_enabled="true"
+        app:sygic_map_skin="night"
+        app:sygic_vehicle_skin="pedestrian" />
+
+</FrameLayout>
+```
+
+or programmatically
+
+```kotlin
+class BrowseMapVehicleMapSkinActivity : CommonSampleActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_browsemap_vehicle_map_skin)
+
+        val browseMapFragment = supportFragmentManager.findFragmentById(R.id.browseMapFragment) as BrowseMapFragment
+        browseMapFragment.setVehicleSkin(VehicleSkin.PEDESTRIAN)
+        browseMapFragment.setMapSkin(MapSkin.NIGHT)
+    }
+}
+```
+
+### Sample
+* [SOURCE CODE][16]
+
+***
+
 ## Browse Map - Themes
 
 In this example you can see a different theme applied to all UI elements with few lines of code. For each individual component customization, please look to the UiKit [documentation][13].
@@ -419,3 +468,4 @@ and
 [13]: https://github.com/Sygic/sygic-maps-kit-android/wiki#uikit-components
 [14]: https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Browse-Map#browse-map---full
 [15]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapSplitActivity.kt
+[16]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapVehicleMapSkinActivity.kt
