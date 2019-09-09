@@ -1,6 +1,6 @@
 ## Description
 
-A **Infobar** view can be used as an visual presentation component for the navigation info data (eta, distanceToEnd, altitude etc.) and as user interaction component. It contains two **ImageButton**'s (left/right) and pre-customized primary/secondary **TextView** which can be controlled with **InfobarItemsHolder** class. The **Infobar** design can be completely changed with the custom `infoBarStyle` or the standard android attributes as `background`, `navigationTextColorPrimary` or `navigationTextColorSecondary` can be used.
+A **Infobar** view can be used as an visual presentation component for the navigation info data (eta, distanceToEnd, altitude etc.) and as user interaction component. It contains two **ImageButton**'s (left/right) and pre-customized primary/secondary **TextView** which can be controlled with **InfobarTextData** class. The **Infobar** design can be completely changed with the custom `infoBarStyle` or the standard android attributes as `background`, `navigationTextColorPrimary` or `navigationTextColorSecondary` can be used.
 
 The **Infobar** view has also own attributes such as `leftButtonIcon`, `leftButtonIconTint`, `leftButtonBackground`, `leftButtonBackgroundTint`, `rightButtonIcon`, `rightButtonIconTint`, `rightButtonBackground` and `rightButtonBackgroundTint`.
 
@@ -25,13 +25,13 @@ The **Infobar** view has also own attributes such as `leftButtonIcon`, `leftButt
     app:leftButtonVisible="@{navigationFragmentViewModel.leftInfobarButtonWrapper.visible}"
     app:onLeftButtonClickListener="@{() -> navigationFragmentViewModel.onLeftInfobarButtonClick()}"
     app:onRightButtonClickListener="@{() -> navigationFragmentViewModel.onRightInfobarButtonClick()}"
-    app:primaryItemsHolder="@{infobarViewModel.primaryItemsHolder}"
+    app:primaryTextData="@{infobarViewModel.textDataPrimary}"
     app:rightButtonBackgroundResource="@{navigationFragmentViewModel.rightInfobarButtonWrapper.backgroundResource}"
     app:rightButtonBackgroundTint="@{navigationFragmentViewModel.rightInfobarButtonWrapper.backgroundTintColor}"
     app:rightButtonImageResource="@{navigationFragmentViewModel.rightInfobarButtonWrapper.imageResource}"
     app:rightButtonImageTint="@{navigationFragmentViewModel.rightInfobarButtonWrapper.imageTintColor}"
     app:rightButtonVisible="@{navigationFragmentViewModel.rightInfobarButtonWrapper.visible}"
-    app:secondaryItemsHolder="@{infobarViewModel.secondaryItemsHolder}" />
+    app:secondaryTextData="@{infobarViewModel.textDataSecondary}" />
 ```
 
 ## Style
