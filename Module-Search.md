@@ -144,37 +144,22 @@ Activity
 ```kotlin
 class SearchFromBrowseMapWithPinsActivity : CommonSampleActivity() {
 
-    private lateinit var browseMapFragment: BrowseMapFragment
+    private lateinit var viewModel: SearchFromBrowseMapWitchPinsActivityViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_search_from_browse_map_pins)
 
-        val viewModel =
-            ViewModelProviders.of(this).get(SearchFromBrowseMapWitchPinsActivityViewModel::class.java).apply {
-                this.addMapMarkerObservable.observe(
-                    this@SearchFromBrowseMapWithPinsActivity,
-                    Observer<MapMarker> { addMapMarker(it) })
-                this.removeAllMapMarkersObservable.observe(
-                    this@SearchFromBrowseMapWithPinsActivity,
-                    Observer<Any> { removeAllMapMarkers() })
-                this.setCameraPositionObservable.observe(
-                    this@SearchFromBrowseMapWithPinsActivity,
-                    Observer<GeoCoordinates> { setCameraPosition(it) })
-                this.setCameraRectangleObservable.observe(
-                    this@SearchFromBrowseMapWithPinsActivity,
-                    Observer<MapRectangle> { setCameraRectangle(it) })
-                this.setCameraZoomLevelObservable.observe(
-                    this@SearchFromBrowseMapWithPinsActivity,
-                    Observer<Float> { setCameraZoomLevel(it) })
-            }
+        viewModel = ViewModelProviders.of(this)
+            .get(SearchFromBrowseMapWitchPinsActivityViewModel::class.java)
 
-        if (savedInstanceState == null) {
-            browseMapFragment = placeBrowseMapFragment().apply { cameraDataModel.zoomLevel = 2F }
+        val browseMapFragment = if (savedInstanceState == null) {
+            placeBrowseMapFragment().apply { cameraDataModel.zoomLevel = 2F }
         } else {
-            browseMapFragment = supportFragmentManager.findFragmentByTag(BROWSE_MAP_FRAGMENT_TAG) as BrowseMapFragment
+            supportFragmentManager.findFragmentByTag(BROWSE_MAP_FRAGMENT_TAG) as BrowseMapFragment
         }
+
         setFragmentModuleConnection(browseMapFragment, viewModel)
     }
 
@@ -185,6 +170,10 @@ class SearchFromBrowseMapWithPinsActivity : CommonSampleActivity() {
             supportFragmentManager
                 ?.beginTransaction()
                 ?.replace(R.id.fragmentContainer, it, BROWSE_MAP_FRAGMENT_TAG)
+                ?.runOnCommit {
+                    viewModel.mapDataModel = it.mapDataModel
+                    viewModel.cameraDataModel = it.cameraDataModel
+                }
                 ?.commit()
         }
 
@@ -192,22 +181,6 @@ class SearchFromBrowseMapWithPinsActivity : CommonSampleActivity() {
         fragment: BrowseMapFragment,
         moduleConnectionProvider: ModuleConnectionProvider
     ) = fragment.setSearchConnectionProvider(moduleConnectionProvider)
-
-    private fun addMapMarker(mapMarker: MapMarker) = browseMapFragment.addMapMarker(mapMarker)
-
-    private fun removeAllMapMarkers() = browseMapFragment.removeAllMapMarkers()
-
-    private fun setCameraPosition(position: GeoCoordinates) {
-        browseMapFragment.cameraDataModel.position = position
-    }
-
-    private fun setCameraRectangle(mapRectangle: MapRectangle) {
-        browseMapFragment.cameraDataModel.mapRectangle = mapRectangle
-    }
-
-    private fun setCameraZoomLevel(zoomLevel: Float) {
-        browseMapFragment.cameraDataModel.zoomLevel = zoomLevel
-    }
 }
 ```
 
@@ -217,17 +190,14 @@ private const val MARGIN = 80
 
 class SearchFromBrowseMapWitchPinsActivityViewModel : ViewModel(), ModuleConnectionProvider {
 
-    val addMapMarkerObservable: LiveData<MapMarker> = SingleLiveEvent()
-    val removeAllMapMarkersObservable: LiveData<Any> = SingleLiveEvent()
-    val setCameraPositionObservable: LiveData<GeoCoordinates> = SingleLiveEvent()
-    val setCameraRectangleObservable: LiveData<MapRectangle> = SingleLiveEvent()
-    val setCameraZoomLevelObservable: LiveData<Float> = SingleLiveEvent()
+    var mapDataModel: SimpleMapDataModel? = null
+    var cameraDataModel: SimpleCameraDataModel? = null
 
     private val callback: ((searchResultList: List<SearchResult>) -> Unit) = { searchResultList ->
-        removeAllMapMarkersObservable.asSingleEvent().call()
+        mapDataModel?.removeAllMapMarkers()
 
         if (searchResultList.isNotEmpty()) {
-            if (searchResultList.isOnlyCategory()) {
+            if (searchResultList.isCategoryResult()) {
                 (searchResultList.first() as MapSearchResult).loadDetails(Search.SearchDetailListener { mapSearchDetail, state ->
                     if (state == SearchResult.ResultState.Success) {
                         when (mapSearchDetail) {
@@ -244,8 +214,8 @@ class SearchFromBrowseMapWitchPinsActivityViewModel : ViewModel(), ModuleConnect
 
                         if (geoCoordinatesList.size == 1) {
                             addMapMarker(geoCoordinatesList.first())
-                            setCameraPositionObservable.asSingleEvent().value = geoCoordinatesList.first()
-                            setCameraZoomLevelObservable.asSingleEvent().value = 10F
+                            cameraDataModel?.position = geoCoordinatesList.first()
+                            cameraDataModel?.zoomLevel = 10F
                         } else {
                             val geoBoundingBox = GeoBoundingBox(geoCoordinatesList.first(), geoCoordinatesList.first())
                             geoCoordinatesList.forEach { geoCoordinates ->
@@ -263,17 +233,17 @@ class SearchFromBrowseMapWitchPinsActivityViewModel : ViewModel(), ModuleConnect
     override val fragment: Fragment
         get() {
             val searchFragment = SearchFragment()
+            searchFragment.searchLocation = cameraDataModel?.position
             searchFragment.setResultCallback(callback)
             return searchFragment
         }
 
     private fun addMapMarker(position: GeoCoordinates) {
-        addMapMarkerObservable.asSingleEvent().value = MapMarker.at(position).build()
+        mapDataModel?.addMapMarker(MapMarker.at(position).build())
     }
 
     private fun setCameraRectangle(geoBoundingBox: GeoBoundingBox) {
-        setCameraRectangleObservable.asSingleEvent().value =
-            MapRectangle(geoBoundingBox, MARGIN, MARGIN, MARGIN, MARGIN)
+        cameraDataModel?.mapRectangle = MapRectangle(geoBoundingBox, MARGIN, MARGIN, MARGIN, MARGIN)
     }
 }
 
@@ -289,7 +259,7 @@ private fun List<SearchResult>.toGeoCoordinatesList(): List<GeoCoordinates> {
     return geoCoordinatesList
 }
 
-private fun List<SearchResult>.isOnlyCategory(): Boolean {
+private fun List<SearchResult>.isCategoryResult(): Boolean {
     val firstSearchResult = first()
     return size == 1 && firstSearchResult is MapSearchResult
             && (firstSearchResult.dataType == MapSearchResult.DataType.PoiCategoryGroup
