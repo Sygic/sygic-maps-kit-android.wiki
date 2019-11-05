@@ -24,7 +24,7 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 
 ### Modules
 
-- [BrowseMap](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Browse-Map)
+- [Browse Map](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Browse-Map)
 - [Search](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Search)
 - [Navigation](https://github.com/Sygic/sygic-maps-kit-android/wiki/Module-Navigation)
 
@@ -34,8 +34,8 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 - [Compass](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass)
 - [Current Speed View](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Current-Speed-View)
 - [Infobar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Infobar)
-- [Poi Detail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PoiDetail)
-- [Position Lock Fab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-PositionLockFab)
+- [Place Detail](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Place-Detail)
+- [Position Lock Fab](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Position-Lock-Fab)
 - [Route Preview Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Route-Preview-Controls)
 - [Search Result List](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Result-List)
 - [Search Toolbar](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Search-Toolbar)
@@ -43,7 +43,7 @@ This project is a powerful open-source library based on [Sygic Maps SDK][2] whic
 - [Signpost View Simplified](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Signpost-View-Simplified)
 - [Simple Lanes View](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Simple-Lanes-View)
 - [Speed Limit View](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Speed-Limit-View)
-- [Zoom Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-ZoomControls)
+- [Zoom Controls](https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Zoom-Controls)
 
 [1]: https://github.com/Sygic/sygic-maps-kit-android
 [2]: https://www.sygic.com/enterprise/maps-navigation-sdk-api-developers

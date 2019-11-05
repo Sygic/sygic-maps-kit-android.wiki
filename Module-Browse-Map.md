@@ -1,4 +1,4 @@
-**Base module** including Map, [Compass][2], [PositionLockFab][3], [ZoomControls][4] and [PoiDetail][5]. Every feature is **customizable** by end developer (can be turned **on/off** or **styled**).
+**Base module** including Map, [Compass][2], [PositionLockFab][3], [ZoomControls][4] and [PlaceDetail][5]. Every feature is **customizable** by end developer (can be turned **on/off** or **styled**).
 
 Before you start, please use [README][1] to learn how to integrate this module into your project.
 
@@ -171,7 +171,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ## Browse Map - Details View
 
-This sample allows you to set the custom **DetailsViewFactory** as replacement for the default **PoiDetailBottomDialogFragment**. After the click on some point, the details will be shown in your custom layout, defined by this factory (**note:** if you set your own **onMapClickListener** and handle click by yourself, this factory won't be used).
+This sample allows you to set the custom **DetailsViewFactory** as replacement for the default **PlaceDetailBottomDialogFragment**. After the click on some point, the details will be shown in your custom layout, defined by this factory (**note:** if you set your own **onMapClickListener** and handle click by yourself, this factory won't be used).
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/Sygic/sygic-maps-kit-android/screencasts/BM_7_details_view.gif" alt="Preview"></p>
 
 ### Code
@@ -457,7 +457,7 @@ and
 [2]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Compass
 [3]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Position-Lock-Fab
 [4]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Zoom-Controls
-[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Poi-Detail
+[5]: https://github.com/Sygic/sygic-maps-kit-android/wiki/UiKit-Place-Detail
 [6]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapDefaultActivity.kt
 [7]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapFullActivity.kt
 [8]: https://github.com/Sygic/sygic-maps-kit-android/blob/master/app/samples/src/main/java/com/sygic/samples/browsemap/BrowseMapModesActivity.kt

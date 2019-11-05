@@ -31,7 +31,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
     ...
 
     val searchFragment = SearchFragment()
-    searchFragment.maxResultsCount = 20
+    searchFragment.maxResultsCount = 8
     searchFragment.searchLocation = GeoCoordinates(48.145900, 17.126851)
     supportFragmentManager.beginTransaction().replace(R.id.container, searchFragment).commit()
 }
@@ -66,9 +66,7 @@ class SearchFromBrowseMapActivity : CommonSampleActivity() {
         setContentView(R.layout.activity_search_from_browse_map)
 
         val viewModel = ViewModelProviders.of(this).get(SearchFromBrowseMapActivityViewModel::class.java).apply {
-            this.showToastObservable.observe(
-                this@SearchFromBrowseMapActivity,
-                Observer<String> { longToast(it) })
+            showToastObservable.observe(this@SearchFromBrowseMapActivity, Observer { longToast(it) })
         }
 
         if (savedInstanceState == null) {
@@ -108,14 +106,10 @@ class SearchFromBrowseMapActivityViewModel : ViewModel(), ModuleConnectionProvid
 
     val showToastObservable: LiveData<String> = SingleLiveEvent()
 
-    private val callback: ((searchResultList: List<SearchResult>) -> Unit) = { searchResultList ->
-        showToastObservable.asSingleEvent().value = searchResultList.joinToString()
-    }
-
     override val fragment: Fragment
         get() {
             val searchFragment = SearchFragment()
-            searchFragment.setResultCallback(callback)
+            searchFragment.setResultCallback { showToastObservable.asSingleEvent().value = it.joinToString() }
             return searchFragment
         }
 }
@@ -186,44 +180,31 @@ class SearchFromBrowseMapWithPinsActivity : CommonSampleActivity() {
 
 ViewModel
 ```kotlin
-private const val MARGIN = 80
+private const val CAMERA_RECTANGLE_MARGIN = 80
 
 class SearchFromBrowseMapWitchPinsActivityViewModel : ViewModel(), ModuleConnectionProvider {
 
     var mapDataModel: SimpleMapDataModel? = null
     var cameraDataModel: SimpleCameraDataModel? = null
 
-    private val callback: ((searchResultList: List<SearchResult>) -> Unit) = { searchResultList ->
+    private val callback: ((results: List<GeocodingResult>) -> Unit) = { results ->
         mapDataModel?.removeAllMapMarkers()
 
-        if (searchResultList.isNotEmpty()) {
-            if (searchResultList.isCategoryResult()) {
-                (searchResultList.first() as MapSearchResult).loadDetails(Search.SearchDetailListener { mapSearchDetail, state ->
-                    if (state == SearchResult.ResultState.Success) {
-                        when (mapSearchDetail) {
-                            is DetailPoiCategory -> mapSearchDetail.poiList.forEach { addMapMarker(it.position) }
-                            is DetailPoiCategoryGroup -> mapSearchDetail.poiList.forEach { addMapMarker(it.position) }
-                        }
+        if (results.isNotEmpty()) {
+            results.toGeoCoordinatesList().let { geoCoordinatesList ->
+                if (geoCoordinatesList.isNotEmpty()) {
 
-                        setCameraRectangle(mapSearchDetail.boundingBox)
-                    }
-                })
-            } else {
-                searchResultList.toGeoCoordinatesList().let { geoCoordinatesList ->
-                    if (geoCoordinatesList.isNotEmpty()) {
-
-                        if (geoCoordinatesList.size == 1) {
-                            addMapMarker(geoCoordinatesList.first())
-                            cameraDataModel?.position = geoCoordinatesList.first()
-                            cameraDataModel?.zoomLevel = 10F
-                        } else {
-                            val geoBoundingBox = GeoBoundingBox(geoCoordinatesList.first(), geoCoordinatesList.first())
-                            geoCoordinatesList.forEach { geoCoordinates ->
-                                addMapMarker(geoCoordinates)
-                                geoBoundingBox.union(geoCoordinates)
-                            }
-                            setCameraRectangle(geoBoundingBox)
+                    if (geoCoordinatesList.size == 1) {
+                        mapDataModel?.addMapMarker(geoCoordinatesList.first())
+                        cameraDataModel?.position = geoCoordinatesList.first()
+                        cameraDataModel?.zoomLevel = 10F
+                    } else {
+                        val geoBoundingBox = GeoBoundingBox(geoCoordinatesList.first(), geoCoordinatesList.first())
+                        geoCoordinatesList.forEach { geoCoordinates ->
+                            mapDataModel?.addMapMarker(geoCoordinates)
+                            geoBoundingBox.union(geoCoordinates)
                         }
+                        cameraDataModel?.setMapRectangle(geoBoundingBox, CAMERA_RECTANGLE_MARGIN)
                     }
                 }
             }
@@ -233,37 +214,10 @@ class SearchFromBrowseMapWitchPinsActivityViewModel : ViewModel(), ModuleConnect
     override val fragment: Fragment
         get() {
             val searchFragment = SearchFragment()
-            searchFragment.searchLocation = cameraDataModel?.position
+            searchFragment.searchLocation = cameraDataModel?.position ?: GeoCoordinates.Invalid
             searchFragment.setResultCallback(callback)
             return searchFragment
         }
-
-    private fun addMapMarker(position: GeoCoordinates) {
-        mapDataModel?.addMapMarker(MapMarker.at(position).build())
-    }
-
-    private fun setCameraRectangle(geoBoundingBox: GeoBoundingBox) {
-        cameraDataModel?.mapRectangle = MapRectangle(geoBoundingBox, MARGIN, MARGIN, MARGIN, MARGIN)
-    }
-}
-
-private fun List<SearchResult>.toGeoCoordinatesList(): List<GeoCoordinates> {
-    val geoCoordinatesList = mutableListOf<GeoCoordinates>()
-    forEach { searchResult ->
-        when (searchResult) {
-            is CoordinateSearchResult -> geoCoordinatesList.add(searchResult.position)
-            is MapSearchResult -> geoCoordinatesList.add(searchResult.position)
-            else -> logInfo("${searchResult.javaClass.simpleName} class conversion is not implemented yet.")
-        }
-    }
-    return geoCoordinatesList
-}
-
-private fun List<SearchResult>.isCategoryResult(): Boolean {
-    val firstSearchResult = first()
-    return size == 1 && firstSearchResult is MapSearchResult
-            && (firstSearchResult.dataType == MapSearchResult.DataType.PoiCategoryGroup
-            || firstSearchResult.dataType == MapSearchResult.DataType.PoiCategory)
 }
 ```
 
